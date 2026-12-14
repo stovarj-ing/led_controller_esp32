@@ -4,11 +4,23 @@ idf_component_register(
         "app/app_controller.c"
         "drivers/led_strip_driver.c"
         "services/led_effects.c"
+        "connectivity/wifi_sta.c"
+        "web/web_server.c"
     INCLUDE_DIRS
         "."
         "app"
         "drivers"
         "services"
+        "connectivity"
+        "web"
     REQUIRES
         led_strip
+        esp_http_server
+        esp_wifi
+        nvs_flash
+        esp_event
+        esp_netif
+        json
+    EMBED_TXTFILES
+        "www/index.html"
 )

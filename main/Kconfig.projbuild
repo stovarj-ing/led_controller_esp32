@@ -11,9 +11,11 @@ menu "LED Strip Configuration"
     config LED_PIXEL_COUNT
         int "Number of addressable WS2811 pixels"
         range 1 2000
-        default 100
+        default 400
         help
             Número de segmentos direccionables, no el número de LED físicos.
+            Por defecto 400 = 20 m de tira WS2811 de 12 V a 60 LED/m
+            (20 píxeles por metro, 3 LED físicos por píxel).
 
     choice LED_COLOR_ORDER
         prompt "LED color component order"
@@ -24,6 +26,55 @@ menu "LED Strip Configuration"
 
         config LED_COLOR_ORDER_RGB
             bool "RGB"
+
+        config LED_COLOR_ORDER_BRG
+            bool "BRG"
+
+        config LED_COLOR_ORDER_BGR
+            bool "BGR"
+
+        config LED_COLOR_ORDER_RBG
+            bool "RBG"
+
+        config LED_COLOR_ORDER_GBR
+            bool "GBR"
     endchoice
+
+    choice LED_TIMING_PROFILE
+        prompt "WS2811 timing profile"
+        default LED_TIMING_800K
+
+        config LED_TIMING_800K
+            bool "800 kHz (WS2811 moderno / WS2812)"
+            help
+                Perfil de 800 kHz (t0h 300 ns, t1h 900 ns, período 1.25 us).
+                Es el que usan la mayoría de tiras WS2811 de 12 V actuales.
+
+        config LED_TIMING_400K
+            bool "400 kHz (WS2811 clásico)"
+            help
+                Perfil de 400 kHz (t0h 500 ns, t1h 1200 ns, período 2.5 us).
+                Usalo si tu tira es un WS2811 original de 400 kHz y no
+                responde con el perfil de 800 kHz.
+    endchoice
+
+endmenu
+
+menu "Wi-Fi Configuration"
+
+    config ESP_WIFI_SSID
+        string "Wi-Fi SSID (2.4 GHz)"
+        default ""
+        help
+            SSID de la red Wi-Fi del router a la que se conecta el ESP32.
+            El ESP32 solo admite redes de 2.4 GHz. Se configura con
+            idf.py menuconfig.
+
+    config ESP_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+        help
+            Contraseña WPA2 de la red Wi-Fi (mínimo 8 caracteres) o vacía
+            para una red abierta. Se configura con idf.py menuconfig.
 
 endmenu
