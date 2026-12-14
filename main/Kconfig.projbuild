@@ -1,0 +1,29 @@
+menu "LED Strip Configuration"
+
+    config LED_DATA_GPIO
+        int "WS2811 data GPIO"
+        range 0 33
+        default 18
+        help
+            GPIO conectado a la entrada del buffer de nivel lógico.
+            Evita pines reservados para flash/PSRAM y revisa los strapping pins.
+
+    config LED_PIXEL_COUNT
+        int "Number of addressable WS2811 pixels"
+        range 1 2000
+        default 100
+        help
+            Número de segmentos direccionables, no el número de LED físicos.
+
+    choice LED_COLOR_ORDER
+        prompt "LED color component order"
+        default LED_COLOR_ORDER_GRB
+
+        config LED_COLOR_ORDER_GRB
+            bool "GRB"
+
+        config LED_COLOR_ORDER_RGB
+            bool "RGB"
+    endchoice
+
+endmenu

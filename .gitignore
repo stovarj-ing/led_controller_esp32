@@ -1,0 +1,12 @@
+# Build output
+build/
+
+# Generated ESP-IDF configuration
+sdkconfig
+sdkconfig.old
+
+# Component Manager downloads (versions pinned in dependencies.lock)
+managed_components/
+
+# Local editor settings
+.vscode/

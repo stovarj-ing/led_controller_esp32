@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "app/app_controller.c"
+        "drivers/led_strip_driver.c"
+        "services/led_effects.c"
+    INCLUDE_DIRS
+        "."
+        "app"
+        "drivers"
+        "services"
+    REQUIRES
+        led_strip
+)
